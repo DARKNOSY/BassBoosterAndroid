@@ -3,6 +3,16 @@ android {
     namespace 'com.bassbooster'
     compileSdk 35
     defaultConfig { applicationId 'com.bassbooster'; minSdk 26; targetSdk 35; versionCode 3; versionName '3.0' }
-    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    // Set bassbooster.signing to a properties file to use a release key; the debug key is used otherwise.
+    def signing = new Properties()
+    def signingFile = providers.gradleProperty('bassbooster.signing').orNull
+    if (signingFile) file(signingFile).withInputStream { signing.load(it) }
+    signingConfigs {
+        if (signingFile) release {
+            storeFile file(signing.storeFile); storePassword signing.storePassword
+            keyAlias signing.keyAlias; keyPassword signing.keyPassword
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingFile ? signingConfigs.release : signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
