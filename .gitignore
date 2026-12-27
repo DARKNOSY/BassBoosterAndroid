@@ -1,0 +1,21 @@
+# Build output
+.gradle/
+build/
+*.apk
+*.aab
+
+# Local configuration
+local.properties
+
+# Signing keys
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# IDE and system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
